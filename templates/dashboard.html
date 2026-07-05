@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Dashboard</h1>
+    <p>All shortened links and how many times each has been visited.</p>
+
+    {% if links %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Short Code</th>
+                    <th>Original URL</th>
+                    <th>Clicks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for code, info in links.items() %}
+                <tr>
+                    <td><a href="{{ url_for('redirect_short', code=code) }}" target="_blank">/s/{{ code }}</a></td>
+                    <td>{{ info.original_url }}</td>
+                    <td><strong>{{ info.clicks }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No links yet. <a href="{{ url_for('index') }}">Shorten your first one &rarr;</a></p>
+    {% endif %}
+{% endblock %}

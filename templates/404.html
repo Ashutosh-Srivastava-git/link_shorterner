@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Link Not Found{% endblock %}
+
+{% block content %}
+    <h1>404 &mdash; Link not found</h1>
+    <p>
+        The short code <strong>{{ code }}</strong> doesn't match any link in our records.
+        It may have been mistyped, or it may never have existed.
+    </p>
+    <p><a href="{{ url_for('index') }}">&larr; Shorten a new URL</a></p>
+{% endblock %}
